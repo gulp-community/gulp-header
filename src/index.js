@@ -3,9 +3,9 @@
  */
 
 const Concat = require('concat-with-sourcemaps');
-const through = require('through2');
 const _template = require('lodash/template.js');
 const stream = require('stream');
+const { PassThrough } = stream;
 const path = require('path');
 
 /**
@@ -38,7 +38,7 @@ module.exports = (headerText, data) => {
 
     // handle file stream;
     if (file.isStream()) {
-      const stream = through();
+      const stream = new PassThrough();
       stream.write(Buffer.from(template));
       stream.on('error', this.emit.bind(this, 'error'));
       file.contents = file.contents.pipe(stream);
@@ -72,7 +72,7 @@ module.exports = (headerText, data) => {
     cb();
   }
 
-  return through.obj(TransformStream);
+  return new stream.Transform({ objectMode: true, transform: TransformStream });
 };
 
 /**

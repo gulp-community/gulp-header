@@ -34,9 +34,7 @@
   },
   "dependencies": {
     "concat-with-sourcemaps": "^1.1.0",
-    "lodash": "^4.17.21",
-    "map-stream": "^0.0.7",
-    "through2": "^4.0.2"
+    "lodash": "^4.17.21"
   },
   "devDependencies": {
     "chai": "^6.2.2",
